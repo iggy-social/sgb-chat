@@ -75,7 +75,7 @@
             <!-- Create Message button -->
             <button
               v-if="isActivated && isSupportedChain && hasDomainOrNotRequired"
-              :disabled="!messageText || waitingCreateMessage || arweaveBalanceTooLow"
+              :disabled="!messageText || waitingCreateMessage"
               class="btn btn-primary me-2 mt-2"
               @click="createMessage"
             >
@@ -106,6 +106,32 @@
         </div>
       </div>
     </div>
+
+    <!-- Low Arweave Balance Modal -->
+    <div class="modal fade" :id="'lowArweaveBalanceModal' + $.uid" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5">Arweave balance too low</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p>
+              Your message was not posted. Messages are stored on Arweave, and the balance of the Arweave wallet is
+              currently too low to upload it.
+            </p>
+            <p class="text-break">
+              Please send AR tokens (min. {{ $config.arweaveMinBalance }} AR) to this address:
+              <a :href="'https://arscan.io/address/' + $config.arweaveAddress" target="_blank">{{ $config.arweaveAddress }}</a>
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- END Low Arweave Balance Modal -->
 
     <!-- Main message thread -->
     <div v-if="messages && isMainChatFeed">
@@ -300,6 +326,12 @@ export default {
     },
 
     async createMessage() {
+      if (this.$config.chat.storage === 'arweave' && this.arweaveBalanceTooLow) {
+        const modalElement = document.getElementById('lowArweaveBalanceModal' + this.$.uid)
+        bootstrap.Modal.getOrCreateInstance(modalElement).show()
+        return
+      }
+
       this.waitingCreateMessage = true
 
       if (!this.signer || !this.isSupportedChain || !this.hasDomainOrNotRequired) {
