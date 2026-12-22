@@ -71,7 +71,7 @@ async function fetchNftMetadata(url, addr, tokenId, rpcUrl, marketplace) {
     }
 
     try {
-      const res = await axios.get(nftMetadataUri)
+      const res = await axios.get(nftMetadataUri, { headers: { Accept: '*/*' } }) // see plugins/axios.js
       json = await res.data
     } catch (error) {
       console.log('error fetching metadata from ipfs for ' + url)

@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000" # app
+      - "127.0.0.1:24678:24678" # hot reload
+    volumes:
+      - .:/app
+      # keep dependencies and build output inside Docker, not on the host
+      - node_modules:/app/node_modules
+      - nuxt_cache:/app/.nuxt
+
+volumes:
+  node_modules:
+  nuxt_cache:

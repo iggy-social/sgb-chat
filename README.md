@@ -127,6 +127,16 @@ npm install
 pnpm install --shamefully-hoist
 ```
 
+## Run with Docker
+
+No Node.js or packages needed on your machine:
+
+```bash
+docker compose up -d --build
+```
+
+The app runs on http://localhost:3000. After changing dependencies, run `docker compose down -v` first, then start it again.
+
 ## Development Server
 
 Start the development server on http://localhost:3000
