@@ -108,7 +108,7 @@
     </div>
 
     <!-- Low Arweave Balance Modal -->
-    <div class="modal fade" :id="'lowArweaveBalanceModal' + $.uid" tabindex="-1" aria-hidden="true">
+    <div class="modal fade" ref="lowArweaveBalanceModal" tabindex="-1" aria-hidden="true">
       <div class="modal-dialog">
         <div class="modal-content">
           <div class="modal-header">
@@ -327,8 +327,7 @@ export default {
 
     async createMessage() {
       if (this.$config.chat.storage === 'arweave' && this.arweaveBalanceTooLow) {
-        const modalElement = document.getElementById('lowArweaveBalanceModal' + this.$.uid)
-        bootstrap.Modal.getOrCreateInstance(modalElement).show()
+        bootstrap.Modal.getOrCreateInstance(this.$refs.lowArweaveBalanceModal).show()
         return
       }
 
